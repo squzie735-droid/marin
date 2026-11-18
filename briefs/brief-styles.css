@@ -1,0 +1,376 @@
+/* Luxury Editorial 4-Page Realtor Pre-Escrow Underwriting Brief CSS */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #FAF8F4;
+  --ink: #132227;
+  --slate: #4B5B61;
+  --brass: #8F6D40;
+  --brass-soft: #F5EFE4;
+  --line: #DCD5C7;
+  --alert-bg: #FDF4F1;
+  --alert-border: #DFB5A8;
+  --alert-ink: #7A271A;
+  --ok-bg: #EFF6F2;
+  --ok-border: #B6D3C3;
+  --ok-ink: #174933;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: #E5E0D6;
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  padding: 58px 16px 48px;
+}
+
+.serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Screen Top Action Bar */
+.screen-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background: #132227;
+  color: #FAF8F4;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #2A3F46;
+  font-size: 12px;
+}
+.screen-bar .bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.screen-bar .badge-tour {
+  background: rgba(143, 109, 64, 0.28);
+  border: 1px solid #B89462;
+  color: #F3DEC0;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.screen-bar button {
+  background: #8F6D40;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.screen-bar button:hover {
+  background: #785A32;
+}
+
+/* Watermark Overlay */
+#brief-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#brief-watermark.wm-off {
+  display: none !important;
+}
+.brief-wm-inner {
+  width: 190vw;
+  height: 190vh;
+  transform: rotate(-28deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5.5rem;
+  opacity: 0.13;
+}
+.brief-wm-line {
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: #991B1B;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* 4-Page Sheet Stack */
+.brief-page {
+  width: 8.5in;
+  min-height: 10.9in;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  background: var(--paper);
+  padding: 0.52in 0.56in;
+  box-shadow: 0 12px 34px rgba(19, 34, 39, 0.16);
+  border: 1px solid #D5CEC0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.page-top-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-weight: 600;
+}
+.page-top-rule strong {
+  color: var(--ink);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 31px;
+  line-height: 1.08;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.hero-sub {
+  font-size: 12px;
+  color: var(--slate);
+  margin-bottom: 14px;
+}
+
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #FFFFFF;
+  margin-bottom: 16px;
+}
+.meta-cell {
+  padding: 9px 11px;
+  border-right: 1px solid var(--line);
+}
+.meta-cell:last-child { border-right: none; }
+.meta-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--slate);
+  font-weight: 600;
+}
+.meta-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.section-head {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  margin: 14px 0 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.section-head span.cite {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: var(--brass);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.lead-box {
+  background: var(--brass-soft);
+  border-left: 3px solid var(--brass);
+  padding: 11px 14px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 11px 13px;
+  border-radius: 2px;
+}
+.card h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.card p, .card li {
+  font-size: 10.8px;
+  line-height: 1.5;
+  color: #2B3B40;
+}
+.card ul {
+  padding-left: 15px;
+  margin-top: 4px;
+}
+.card li + li {
+  margin-top: 3px;
+}
+
+.callout-cliff {
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  color: var(--alert-ink);
+  padding: 10px 13px;
+  font-size: 10.8px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.callout-unlock {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-ink);
+  padding: 10px 13px;
+  font-size: 10.8px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+/* Data Tables */
+table.brief-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.3px;
+  background: #FFFFFF;
+  margin: 8px 0 12px;
+}
+table.brief-table th {
+  background: #132227;
+  color: #FAF8F4;
+  text-align: left;
+  padding: 6px 9px;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+table.brief-table td {
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  vertical-align: top;
+}
+table.brief-table tr.highlight-row td {
+  background: #F6EFE2;
+  font-weight: 600;
+}
+
+.editable-field {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  background: #FEFCE8;
+  border-bottom: 1px dashed #8F6D40;
+  padding: 1px 4px;
+}
+
+.page-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  color: var(--slate);
+}
+
+@media (max-width: 760px) {
+  .brief-page {
+    padding: 20px 16px;
+    min-height: auto;
+  }
+  .meta-strip, .two-col {
+    grid-template-columns: 1fr;
+  }
+  .meta-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.36in;
+  }
+  body {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .brief-page {
+    width: 100% !important;
+    min-height: 10.15in !important;
+    margin: 0 !important;
+    padding: 0.22in 0.25in !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .brief-page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .editable-field {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+  }
+  #brief-watermark:not(.wm-off) {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+  }
+  #brief-watermark:not(.wm-off) .brief-wm-inner {
+    opacity: 0.2 !important;
+  }
+}

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MWPA $2,500 Zero-Match Rebate & Grant Estimator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #0F1F1A;
+      --forest-mid: #183029;
+      --ember: #D95326;
+      --ember-soft: #FFF1EC;
+      --bone: #F6F4EE;
+      --ink: #141D1A;
+      --line: #DDD8CC;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bone);
+      color: var(--ink);
+      padding-bottom: 92px;
+    }
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; }
+
+    /* Diagonal Repeating Preview Watermark */
+    #watermark-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #watermark-overlay.hidden-wm {
+      display: none !important;
+    }
+    .wm-grid {
+      position: absolute;
+      width: 180vw;
+      height: 180vh;
+      transform: rotate(-26deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6.5rem;
+      opacity: 0.15;
+    }
+    .wm-row {
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      color: #B91C1C;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .wm-pill {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 65;
+      background: rgba(185, 28, 28, 0.94);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      pointer-events: none;
+    }
+    .wm-pill.hidden-wm { display: none !important; }
+
+    /* Print Styling */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in;
+      }
+      body {
+        background: #ffffff !important;
+        padding-bottom: 0 !important;
+        font-size: 11px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-sheet {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.25in !important;
+        margin: 0 !important;
+      }
+      #watermark-overlay:not(.hidden-wm) {
+        position: fixed !important;
+        inset: 0 !important;
+        display: flex !important;
+      }
+      #watermark-overlay:not(.hidden-wm) .wm-grid {
+        opacity: 0.22 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-200">
+
+  <!-- Watermark Overlay (Active in mode=preview, removed in mode=live&k=marin26) -->
+  <div id="watermark-overlay" aria-hidden="true">
+    <div class="wm-grid" id="wm-grid"></div>
+  </div>
+  <div id="wm-badge" class="wm-pill">PREVIEW MODE — WATERMARK ACTIVE</div>
+
+  <!-- Top Branded Header -->
+  <header class="no-print bg-[#0F1F1A] text-stone-100 border-b border-emerald-900/60">
+    <div class="max-w-4xl mx-auto px-4 pt-5 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-mono-num uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/25 px-2.5 py-1 rounded">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="trade-tag">MARIN WILDFIRE MITIGATION PARTNER</span>
+          </div>
+          <h1 id="company-heading" class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white mt-2">
+            Premier Fencing
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-300 mt-0.5">
+            MWPA <span class="text-amber-300 font-semibold">$2,500 Zero-Match Resident Grant</span> Client Estimator &amp; Audit-Ready Paperwork Kit
+          </p>
+        </div>
+        <a id="header-call-btn" href="tel:707-779-8311" class="inline-flex items-center gap-2 bg-[#D95326] hover:bg-[#c2451c] text-white font-semibold text-sm px-4 py-2.5 rounded-lg shadow-md transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span id="header-phone-label">707-779-8311</span>
+        </a>
+      </div>
+
+      <!-- 3 Interactive Navigation Tabs -->
+      <nav class="grid grid-cols-3 gap-1.5 mt-5 bg-[#183029] p-1.5 rounded-xl border border-emerald-800/40" role="tablist">
+        <button type="button" onclick="switchTab('estimator')" id="tab-btn-estimator"
+          class="tab-btn text-xs sm:text-sm font-semibold py-2.5 px-2 rounded-lg transition bg-white text-[#0F1F1A] shadow-sm">
+          1. $2,500 Net-Cost Estimator
+        </button>
+        <button type="button" onclick="switchTab('invoice')" id="tab-btn-invoice"
+          class="tab-btn text-xs sm:text-sm font-semibold py-2.5 px-2 rounded-lg transition text-stone-200 hover:bg-emerald-900/40">
+          2. Split-Itemized Invoice
+        </button>
+        <button type="button" onclick="switchTab('checklist')" id="tab-btn-checklist"
+          class="tab-btn text-xs sm:text-sm font-semibold py-2.5 px-2 rounded-lg transition text-stone-200 hover:bg-emerald-900/40">
+          3. 4-Gate Payout Checklist
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: $2,500 NET-COST ESTIMATOR ==================== -->
+    <section id="panel-estimator" class="space-y-6">
+      <!-- Statutory Callout Banner -->
+      <div class="bg-white border border-stone-300/90 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono-num uppercase tracking-wider font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+            UNIFIED MWPA PROGRAM • $0 RESIDENT MATCH REQUIRED
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl text-stone-900 mt-1.5">
+            See Your True Out-of-Pocket Cost After Marin's $2,500 Grant
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            Marin parcels with an on-site Defensible Space / Wildfire Risk Report qualify for up to <strong>$2,500 in direct grant reimbursement</strong> with zero homeowner matching funds required (first-come, first-served pool).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: Inputs & Flagged Scope Checkboxes -->
+        <div class="md:col-span-7 bg-white border border-stone-300/90 rounded-xl p-5 shadow-sm space-y-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="gross-quote" class="text-sm font-bold text-stone-900">
+                Step 1: Enter <span class="company-inline">Premier Fencing</span> Gross Quote
+              </label>
+              <span class="text-xs font-mono-num text-stone-500">Editable ($)</span>
+            </div>
+            <div class="relative mt-2">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-lg font-bold text-stone-500">$</span>
+              <input id="gross-quote" type="number" min="500" step="50" value="5800" oninput="recalcEstimator()"
+                class="w-full pl-8 pr-4 py-3 text-xl font-mono-num font-bold bg-stone-50 border-2 border-stone-300 rounded-lg focus:outline-none focus:border-[#0F1F1A]" />
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" onclick="setQuote(3800)" class="text-xs font-mono-num px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-700">$3,800</button>
+              <button type="button" onclick="setQuote(5800)" class="text-xs font-mono-num px-2.5 py-1 rounded bg-stone-800 text-white">$5,800 (Typical)</button>
+              <button type="button" onclick="setQuote(7500)" class="text-xs font-mono-num px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-700">$7,500</button>
+              <button type="button" onclick="setQuote(10500)" class="text-xs font-mono-num px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-700">$10,500</button>
+            </div>
+          </div>
+
+          <div class="border-t border-stone-200 pt-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-sm font-bold text-stone-900">
+                Step 2: Check Flagged Wildfire Risk Report Scope Items
+              </h3>
+              <span class="text-[11px] font-mono-num text-emerald-800 font-semibold">Zone 0 / Zone 1</span>
+            </div>
+            <p class="text-xs text-stone-500 mb-3">
+              Select the mitigation items flagged on your local fire agency's on-site evaluation report:
+            </p>
+
+            <div class="space-y-2.5" id="scope-list">
+              <!-- Item 1: Tree -->
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-stone-200 hover:border-stone-400 cursor-pointer bg-stone-50/70 transition">
+                <input type="checkbox" id="chk-tree" data-allowance="2500" onchange="recalcEstimator()" class="mt-1 w-4 h-4 accent-[#0F1F1A] rounded" checked />
+                <div class="flex-1">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-sm font-semibold text-stone-900">Canopy Lift &amp; Hazard Tree Clearance (0–30 ft)</span>
+                    <span class="text-xs font-mono-num font-semibold text-emerald-800 shrink-0">Eligible</span>
+                  </div>
+                  <p class="text-xs text-stone-600 mt-0.5">Limbing 6–10 ft off grade, roof/chimney clearance, deadwood &amp; flagged fire-prone tree removal.</p>
+                </div>
+              </label>
+
+              <!-- Item 2: Fence -->
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-stone-200 hover:border-stone-400 cursor-pointer bg-stone-50/70 transition">
+                <input type="checkbox" id="chk-fence" data-allowance="2500" onchange="recalcEstimator()" class="mt-1 w-4 h-4 accent-[#0F1F1A] rounded" checked />
+                <div class="flex-1">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-sm font-semibold text-stone-900">Non-Combustible Metal Gate / 0–5 ft Fence Attachment</span>
+                    <span class="text-xs font-mono-num font-semibold text-emerald-800 shrink-0">Zone 0 Priority</span>
+                  </div>
+                  <p class="text-xs text-stone-600 mt-0.5">Replacing combustible wood fence/gate sections attaching directly to structure walls within 5 feet.</p>
+                </div>
+              </label>
+
+              <!-- Item 3: Hardscape -->
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-stone-200 hover:border-stone-400 cursor-pointer bg-stone-50/70 transition">
+                <input type="checkbox" id="chk-hardscape" data-allowance="1850" onchange="recalcEstimator()" class="mt-1 w-4 h-4 accent-[#0F1F1A] rounded" />
+                <div class="flex-1">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-sm font-semibold text-stone-900">Flagstone, Gravel &amp; Non-Combustible 0–5 ft Perimeter</span>
+                    <span class="text-xs font-mono-num font-semibold text-emerald-800 shrink-0">Zone 0 Priority</span>
+                  </div>
+                  <p class="text-xs text-stone-600 mt-0.5">Removing bark mulch/wood borders against siding and installing mineral gravel, stone, or pavers.</p>
+                </div>
+              </label>
+
+              <!-- Item 4: Vents/Gutters -->
+              <label class="flex items-start gap-3 p-3 rounded-lg border border-stone-200 hover:border-stone-400 cursor-pointer bg-stone-50/70 transition">
+                <input type="checkbox" id="chk-vents" data-allowance="1200" onchange="recalcEstimator()" class="mt-1 w-4 h-4 accent-[#0F1F1A] rounded" />
+                <div class="flex-1">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-sm font-semibold text-stone-900">Ember-Resistant Vents &amp; Non-Combustible Gutter Guards</span>
+                    <span class="text-xs font-mono-num font-semibold text-emerald-800 shrink-0">Home Hardening</span>
+                  </div>
+                  <p class="text-xs text-stone-600 mt-0.5">1/16-inch corrosion-resistant mesh / WUI-listed vents and metal leaf guards flagged on inspection.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Net-Cost Ledger -->
+        <div class="md:col-span-5 bg-[#0F1F1A] text-white rounded-xl p-5 sm:p-6 shadow-lg border border-emerald-900">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono-num uppercase tracking-widest text-amber-300">LIVE HOMEOWNER MATH</span>
+            <span id="savings-pill" class="text-xs font-mono-num font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+              43% GRANT OFFSET
+            </span>
+          </div>
+
+          <div class="mt-5 space-y-3 text-sm border-b border-emerald-800/70 pb-4">
+            <div class="flex justify-between items-center">
+              <span class="text-stone-300">Gross Contractor Bid</span>
+              <span id="out-gross" class="font-mono-num font-semibold text-base text-white">$5,800</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-stone-300">Required Homeowner Match</span>
+              <span class="font-mono-num font-semibold text-emerald-300">$0 (Zero-Match)</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-amber-200 font-medium">MWPA Resident Grant Rebate</span>
+              <span id="out-grant" class="font-mono-num font-bold text-base text-amber-300">-$2,500</span>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <div class="text-xs uppercase tracking-wider text-stone-300">Estimated Net Out-of-Pocket</div>
+            <div id="out-net" class="font-mono-num text-4xl sm:text-5xl font-bold text-white mt-1 tracking-tight">
+              $3,300
+            </div>
+            <p id="grant-note" class="text-xs text-stone-300 mt-2 leading-relaxed">
+              Subject to active MWPA core-fund availability, full on-site Wildfire Risk Report (415-275-1185), ~2-week pre-work approval, and split-itemized cleared invoice.
+            </p>
+          </div>
+
+          <div class="mt-6 space-y-2.5">
+            <a id="card-call-btn" href="tel:707-779-8311"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#D95326] hover:bg-[#c2451c] text-white font-bold text-sm py-3.5 px-4 rounded-lg shadow transition">
+              <span>Book Grant-Ready Estimate: <span class="phone-inline">707-779-8311</span></span>
+            </a>
+            <button type="button" onclick="copyEstimateSummary()" id="copy-summary-btn"
+              class="w-full inline-flex items-center justify-center gap-2 bg-emerald-950/90 hover:bg-emerald-900 text-stone-200 border border-emerald-700/60 font-medium text-xs py-2.5 px-3 rounded-lg transition">
+              Copy Breakdown to Text Homeowner / Spouse
+            </button>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-emerald-800/70 text-[11px] text-stone-300 space-y-1">
+            <div><strong class="text-white">Why Lump-Sum Bids Get Denied:</strong> MWPA reviewers reject unsplit yard/fence bills. Tap <strong>Tab 2</strong> for <span class="company-inline">Premier Fencing</span>'s pre-split grant invoice &amp; <strong>Tab 3</strong> for the 4-Gate checklist.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SPLIT-ITEMIZED GRANT INVOICE ==================== -->
+    <section id="panel-invoice" class="hidden space-y-4">
+      <div class="no-print bg-amber-50 border border-amber-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-amber-950">MWPA Gate 3 Audit-Compliant Split Invoice Generator</h2>
+          <p class="text-xs text-amber-900 mt-0.5">
+            Edit any field directly below, then tap <strong>Print / Save PDF</strong>. Separates MWPA-flagged mitigation items from standard non-grant yard/fence work so homeowner reimbursement never stalls.
+          </p>
+        </div>
+        <button type="button" onclick="window.print()"
+          class="bg-[#0F1F1A] hover:bg-stone-800 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow">
+          Print / Save Grant Invoice PDF
+        </button>
+      </div>
+
+      <!-- Printable Sheet -->
+      <div class="print-sheet bg-white border border-stone-300 rounded-xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-stone-900 pb-4">
+          <div>
+            <div class="text-[10px] font-mono-num uppercase tracking-widest text-stone-500">MWPA GATE 3 SPLIT-ITEMIZED MITIGATION INVOICE</div>
+            <h2 class="font-display text-2xl font-bold text-stone-900 mt-0.5 company-inline">Premier Fencing</h2>
+            <p class="text-xs text-stone-600 mt-0.5">Direct Dispatch / Field Desk: <span class="font-mono-num font-semibold phone-inline">707-779-8311</span> • Marin County, CA</p>
+          </div>
+          <div class="text-right text-xs space-y-1">
+            <div><span class="text-stone-500">Invoice #:</span> <span contenteditable="true" class="font-mono-num font-bold border-b border-dashed border-stone-400 px-1">MWPA-2026-118</span></div>
+            <div><span class="text-stone-500">Date:</span> <span contenteditable="true" class="font-mono-num border-b border-dashed border-stone-400 px-1">Nov 18, 2026</span></div>
+            <div><span class="text-stone-500">Pre-Approval Agreement Signed:</span> <span contenteditable="true" class="font-mono-num font-semibold text-emerald-800 border-b border-dashed border-stone-400 px-1">YES — Verified</span></div>
+          </div>
+        </div>
+
+        <!-- Homeowner & Wildfire Report Metadata -->
+        <div class="grid sm:grid-cols-2 gap-4 py-4 border-b border-stone-200 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-500">Property Owner &amp; Service Parcel</div>
+            <div contenteditable="true" class="font-semibold text-stone-900 border-b border-dashed border-stone-300 py-0.5">[Homeowner Full Name]</div>
+            <div contenteditable="true" class="text-stone-700 border-b border-dashed border-stone-300 py-0.5">[Street Address, Fairfax / Ross Valley / West Marin, CA]</div>
+            <div>Parcel APN: <span contenteditable="true" class="font-mono-num border-b border-dashed border-stone-300 px-1">[000-000-00]</span></div>
+          </div>
+          <div class="space-y-1 bg-stone-50 p-3 rounded border border-stone-200">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-500">MWPA Defensible Space Report Reference</div>
+            <div>Inspecting Agency: <span contenteditable="true" class="font-semibold border-b border-dashed border-stone-300 px-1">Ross Valley Fire / Marin County Fire</span></div>
+            <div>On-Site Evaluation Date: <span contenteditable="true" class="font-mono-num border-b border-dashed border-stone-300 px-1">[MM/DD/2026]</span></div>
+            <div>MWPA Qualification Confirmation #: <span contenteditable="true" class="font-mono-num border-b border-dashed border-stone-300 px-1">[MWPA-QUAL-ID]</span></div>
+          </div>
+        </div>
+
+        <!-- SECTION A: GRANT ELIGIBLE -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between bg-emerald-950 text-white px-3 py-2 rounded-t text-xs">
+            <span class="font-bold uppercase tracking-wider">Section A — MWPA Wildfire Risk Report Flagged Mitigation Scope (Grant-Eligible)</span>
+            <span class="font-mono-num text-amber-300">Reimbursable Pool (Up to $2,500 Cap)</span>
+          </div>
+          <table class="w-full text-left border-collapse border border-stone-300 text-xs">
+            <thead>
+              <tr class="bg-stone-100 text-stone-700">
+                <th class="border border-stone-300 p-2 w-28">Report Flag</th>
+                <th class="border border-stone-300 p-2">Flagged Wildfire Mitigation Description (Zone 0 / Zone 1)</th>
+                <th class="border border-stone-300 p-2 w-28 text-right">Line Total</th>
+              </tr>
+            </thead>
+            <tbody id="invoice-eligible-rows">
+              <tr>
+                <td contenteditable="true" class="border border-stone-300 p-2 font-mono-num">Zone 0 (0–5')</td>
+                <td contenteditable="true" class="border border-stone-300 p-2" id="inv-line-1">Remove combustible wood fence attachment at structure wall; fabricate &amp; install non-combustible steel/metal Zone 0 gate &amp; 5-ft isolation return</td>
+                <td contenteditable="true" oninput="recalcInvoice()" class="inv-elig-amt border border-stone-300 p-2 text-right font-mono-num font-semibold">2650.00</td>
+              </tr>
+              <tr>
+                <td contenteditable="true" class="border border-stone-300 p-2 font-mono-num">Zone 0/1</td>
+                <td contenteditable="true" class="border border-stone-300 p-2" id="inv-line-2">Clear woody debris &amp; combustible border material within 0–5 ft ember-resistant zone adjacent to work area; haul &amp; chip disposal</td>
+                <td contenteditable="true" oninput="recalcInvoice()" class="inv-elig-amt border border-stone-300 p-2 text-right font-mono-num font-semibold">650.00</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-emerald-50/80 font-bold">
+                <td colspan="2" class="border border-stone-300 p-2 text-right text-emerald-950">Section A Subtotal (MWPA-Flagged Mitigation Scope):</td>
+                <td id="inv-sub-a" class="border border-stone-300 p-2 text-right font-mono-num text-emerald-950">$3,300.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- SECTION B: NON-GRANT STANDARD WORK -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between bg-stone-200 text-stone-800 px-3 py-2 rounded-t text-xs border border-b-0 border-stone-300">
+            <span class="font-bold uppercase tracking-wider">Section B — Standard Non-Grant Property Scope (Excluded from MWPA Claim)</span>
+            <span class="font-mono-num text-stone-600">Homeowner Direct Only</span>
+          </div>
+          <table class="w-full text-left border-collapse border border-stone-300 text-xs">
+            <thead>
+              <tr class="bg-stone-50 text-stone-600">
+                <th class="border border-stone-300 p-2 w-28">Category</th>
+                <th class="border border-stone-300 p-2">Non-Grant Standard Perimeter / Aesthetic Scope Description</th>
+                <th class="border border-stone-300 p-2 w-28 text-right">Line Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td contenteditable="true" class="border border-stone-300 p-2 font-mono-num text-stone-500">Non-Grant</td>
+                <td contenteditable="true" class="border border-stone-300 p-2" id="inv-line-b1">Standard rear property-line redwood privacy fencing (&gt;30 ft from structure, outside flagged Wildfire Risk Report scope)</td>
+                <td contenteditable="true" oninput="recalcInvoice()" class="inv-non-amt border border-stone-300 p-2 text-right font-mono-num">2500.00</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-stone-50 font-semibold">
+                <td colspan="2" class="border border-stone-300 p-2 text-right text-stone-700">Section B Subtotal (Excluded from Grant Submission):</td>
+                <td id="inv-sub-b" class="border border-stone-300 p-2 text-right font-mono-num text-stone-800">$2,500.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Totals & Gate 3 Cleared Payment Proof Box -->
+        <div class="grid sm:grid-cols-12 gap-4 mt-5 items-stretch text-xs">
+          <div class="sm:col-span-7 border border-stone-300 rounded p-3 bg-stone-50 space-y-1.5">
+            <div class="font-bold uppercase tracking-wider text-[10px] text-stone-700">Gate 3 Cleared Payment Attestation (Required by MWPA)</div>
+            <p class="text-[11px] text-stone-600">
+              MWPA rejects unpaid invoices. Attach this Paid Split Invoice alongside cleared payment proof:
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1 font-mono-num text-[11px]">
+              <div>Payment Status: <span contenteditable="true" class="font-bold text-emerald-800">PAID IN FULL</span></div>
+              <div>Date Cleared: <span contenteditable="true" class="border-b border-dashed border-stone-400 px-1">[MM/DD/2026]</span></div>
+              <div class="col-span-2">Method &amp; Ref (Deposited Check # / Card Statement / Venmo ID): <span contenteditable="true" class="border-b border-dashed border-stone-400 px-1">[Check # / Ref]</span></div>
+            </div>
+          </div>
+          <div class="sm:col-span-5 border-2 border-stone-900 rounded p-3 flex flex-col justify-between bg-white">
+            <div class="flex justify-between py-0.5">
+              <span class="text-stone-600">Combined Invoice Paid:</span>
+              <span id="inv-total" class="font-mono-num font-bold">$5,800.00</span>
+            </div>
+            <div class="flex justify-between py-0.5 text-emerald-800 font-semibold">
+              <span>Est. MWPA Grant Claim (Sec. A Cap):</span>
+              <span id="inv-claim" class="font-mono-num">$2,500.00</span>
+            </div>
+            <div class="flex justify-between pt-2 mt-1 border-t border-stone-300 font-bold text-sm text-stone-900">
+              <span>Net Homeowner Cost Post-Grant:</span>
+              <span id="inv-net" class="font-mono-num">$3,300.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 4-GATE HOMEOWNER PAYOUT CHECKLIST ==================== -->
+    <section id="panel-checklist" class="hidden space-y-4">
+      <div class="no-print bg-emerald-950 text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-amber-300">1-Page Homeowner Handout — Leave Behind on Every Estimate</h2>
+          <p class="text-xs text-stone-200 mt-0.5">
+            Walks your customer through all 4 MWPA audit gates so they unlock the portal button, wait for pre-approval, and get reimbursed smoothly.
+          </p>
+        </div>
+        <button type="button" onclick="window.print()"
+          class="bg-[#D95326] hover:bg-[#c2451c] text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow">
+          Print 1-Page Homeowner Checklist
+        </button>
+      </div>
+
+      <div class="print-sheet bg-white border border-stone-300 rounded-xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-[#0F1F1A] pb-4">
+          <div>
+            <span class="text-[10px] font-mono-num uppercase tracking-widest text-[#D95326] font-bold">HOMEOWNER REIMBURSEMENT ROADMAP • $0 MATCH REQUIRED</span>
+            <h2 class="font-display text-2xl font-bold text-stone-900 mt-0.5">
+              How to Claim Your $2,500 MWPA Wildfire Grant Without Getting Denied
+            </h2>
+            <p class="text-xs text-stone-600 mt-0.5">
+              Compliments of <strong class="company-inline text-stone-900">Premier Fencing</strong> • Direct Scheduling: <strong class="font-mono-num phone-inline text-stone-900">707-779-8311</strong>
+            </p>
+          </div>
+          <div class="bg-stone-100 border border-stone-300 rounded px-3 py-2 text-right text-[11px] font-mono-num">
+            <div class="font-bold text-stone-900">UP TO $2,500 / PARCEL</div>
+            <div class="text-stone-600">First-Come, First-Served</div>
+          </div>
+        </div>
+
+        <div class="space-y-3.5 text-xs sm:text-sm">
+          <!-- Gate 1 -->
+          <div class="border border-stone-300 rounded-lg p-4 bg-stone-50/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-num text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#0F1F1A] text-amber-300">GATE 1 • REPORT UNLOCK</span>
+              <span class="font-mono-num text-xs font-semibold text-stone-700">Defensible Space Desk: (415) 275-1185</span>
+            </div>
+            <h3 class="font-bold text-stone-900 mt-2">Unlock the Hidden Grant Button via a Full On-Site Home Evaluation</h3>
+            <p class="text-xs text-stone-700 mt-1 leading-relaxed">
+              MWPA grant applications can <strong>ONLY be accessed on the last page of your digital Defensible Space / Wildfire Risk Report</strong>. Partial drive-by "street" inspections hide the apply buttons! If you don't see an apply button on your report, call <strong>(415) 275-1185</strong> (<span class="font-mono-num">dspace@marinwildfire.org</span> — covers Marin County Fire in West Marin/SGV, Ross Valley Fire in Fairfax/San Anselmo/Ross, Inverness PUD, Stinson Beach FPD, and Muir Beach CSD) to schedule a free full on-site evaluation.
+            </p>
+          </div>
+
+          <!-- Gate 2 -->
+          <div class="border border-stone-300 rounded-lg p-4 bg-stone-50/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-num text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#0F1F1A] text-amber-300">GATE 2 • PRE-WORK APPROVAL (~2 WEEKS)</span>
+              <span class="font-mono-num text-xs font-semibold text-stone-700">MWPA Grants: (415) 342-8912</span>
+            </div>
+            <h3 class="font-bold text-stone-900 mt-2">Wait for Written Qualification + Signed Agreement BEFORE Starting Work</h3>
+            <p class="text-xs text-stone-700 mt-1 leading-relaxed">
+              Your selected scope must remediate an eligible hazard flagged on your Wildfire Risk Report. Submit your application from the report's final page and <strong>wait ~2 weeks for MWPA written qualification confirmation + your signed Grants Program Agreement BEFORE crew work begins</strong>. (Note: Grant pools are first-come, first-served; live MWPA Grant Office Hours run Tue/Wed 2:00–5:00 PM at <span class="font-mono-num">grants@marinwildfire.org</span>. Identical scope cannot be funded twice across separate Fire Safe Marin local grants.)
+            </p>
+          </div>
+
+          <!-- Gate 3 -->
+          <div class="border border-stone-300 rounded-lg p-4 bg-stone-50/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-num text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#0F1F1A] text-amber-300">GATE 3 • SPLIT INVOICE + CLEARED PAYMENT</span>
+              <span class="font-mono-num text-xs font-semibold text-emerald-800">Provided by <span class="company-inline">Premier Fencing</span></span>
+            </div>
+            <h3 class="font-bold text-stone-900 mt-2">Never Submit a Lump-Sum Yard/Fence Bill or Unpaid Estimate</h3>
+            <p class="text-xs text-stone-700 mt-1 leading-relaxed">
+              Lump-sum invoices get rejected. <strong class="company-inline">Premier Fencing</strong> issues a <strong>Split-Itemized Invoice</strong> cleanly separating MWPA-flagged mitigation items from standard non-grant property work. Pair our paid invoice with <strong>proof of cleared payment</strong> (copy of deposited check, credit card statement, or Venmo/PayPal transaction printout — unpaid invoices fail).
+            </p>
+          </div>
+
+          <!-- Gate 4 -->
+          <div class="border border-stone-300 rounded-lg p-4 bg-stone-50/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-num text-xs font-bold uppercase px-2 py-0.5 rounded bg-[#0F1F1A] text-amber-300">GATE 4 • ANGLE-MATCHED PHOTOS</span>
+              <span class="font-mono-num text-xs font-semibold text-stone-700">Before &amp; After Verification</span>
+            </div>
+            <h3 class="font-bold text-stone-900 mt-2">Match Completion Photos to Your Original Inspection Angles</h3>
+            <p class="text-xs text-stone-700 mt-1 leading-relaxed">
+              MWPA reviewers compare your completion photos directly against the original Wildfire Risk Report photos to verify guideline compliance and receipt totals. Stand in the exact same vantage point before work starts and immediately after final cleanup.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-300 pt-3 flex flex-wrap justify-between items-center gap-2 text-xs text-stone-600">
+          <div>Ready to lock in your quote &amp; pre-approval scope? Call <strong class="company-inline text-stone-900">Premier Fencing</strong> at <strong class="font-mono-num phone-inline text-stone-900">707-779-8311</strong>.</div>
+          <div class="font-mono-num text-[11px]">marinwildfire.org/resident-info/resident-grants</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Mobile Tap-to-Call Bottom Bar -->
+  <div class="no-print fixed bottom-0 inset-x-0 z-50 bg-[#0F1F1A]/95 backdrop-blur border-t border-emerald-800 px-4 py-3 shadow-2xl">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-white truncate company-inline">Premier Fencing</div>
+        <div class="text-[11px] text-amber-300 font-mono-num truncate">Est. Net After $2,500 Grant: <span id="sticky-net">$3,300</span></div>
+      </div>
+      <a id="sticky-call-btn" href="tel:707-779-8311"
+        class="shrink-0 inline-flex items-center gap-2 bg-[#D95326] hover:bg-[#c2451c] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-lg">
+        <span>Tap to Call <span class="phone-inline">707-779-8311</span></span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const company = (params.get('company') || 'Premier Fencing').trim();
+      const phone = (params.get('phone') || '707-779-8311').trim();
+      const trade = (params.get('trade') || 'fence').toLowerCase().trim();
+      const mode = (params.get('mode') || 'preview').toLowerCase().trim();
+      const key = (params.get('k') || params.get('key') || '').toLowerCase().trim();
+
+      // Clean tel link
+      const telClean = phone.replace(/[^0-9+]/g, '');
+
+      // Apply Company & Phone everywhere
+      document.title = `${company} — MWPA $2,500 Zero-Match Grant Estimator`;
+      document.getElementById('company-heading').textContent = company;
+      document.getElementById('header-phone-label').textContent = phone;
+      document.querySelectorAll('.company-inline').forEach(el => { el.textContent = company; });
+      document.querySelectorAll('.phone-inline').forEach(el => { el.textContent = phone; });
+      ['header-call-btn', 'card-call-btn', 'sticky-call-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', `tel:${telClean}`);
+      });
+
+      // Trade-specific customization (tree / fence / hardscape)
+      const tradeTag = document.getElementById('trade-tag');
+      const chkTree = document.getElementById('chk-tree');
+      const chkFence = document.getElementById('chk-fence');
+      const chkHardscape = document.getElementById('chk-hardscape');
+      const chkVents = document.getElementById('chk-vents');
+      const invLine1 = document.getElementById('inv-line-1');
+      const invLine2 = document.getElementById('inv-line-2');
+      const invLineB1 = document.getElementById('inv-line-b1');
+
+      if (trade === 'tree') {
+        tradeTag.textContent = 'MARIN ARBORIST & DEFENSIBLE SPACE PARTNER';
+        chkTree.checked = true;
+        chkFence.checked = false;
+        chkHardscape.checked = true;
+        chkVents.checked = false;
+        invLine1.textContent = 'Remove flagged hazard/fire-prone tree & raise canopy 10 ft above grade within 0–30 ft Defensible Space Zone 1; chip & haul';
+        invLine2.textContent = '10-ft roof/chimney limb clearance & deadwood pruning per on-site Wildfire Risk Report';
+        invLineB1.textContent = 'Standard ornamental fruit tree pruning (>50 ft from structures, outside flagged Wildfire Risk Report scope)';
+      } else if (trade === 'hardscape') {
+        tradeTag.textContent = 'MARIN ZONE 0 HARDSCAPE & METAL FENCE PARTNER';
+        chkTree.checked = false;
+        chkFence.checked = true;
+        chkHardscape.checked = true;
+        chkVents.checked = false;
+        invLine1.textContent = 'Excavate combustible bark mulch against foundation & install 0–5 ft Zone 0 flagstone/mineral gravel ember-resistant perimeter';
+        invLine2.textContent = 'Install non-combustible metal gate & steel structural attachment replacing wood-to-siding contact';
+        invLineB1.textContent = 'Lower garden decorative patio extension (>30 ft from structure, outside flagged Wildfire Risk Report scope)';
+      } else {
+        tradeTag.textContent = 'MARIN ZONE 0 FENCING & GATE PARTNER';
+        chkTree.checked = false;
+        chkFence.checked = true;
+        chkHardscape.checked = true;
+        chkVents.checked = false;
+      }
+
+      // Watermark toggle: mode=live with k=marin26 (or mwpa26) hides watermark completely
+      const isUnlocked = (mode === 'live' && (key === 'marin26' || key === 'mwpa26' || key === 'live26'));
+      const wmOverlay = document.getElementById('watermark-overlay');
+      const wmBadge = document.getElementById('wm-badge');
+      if (isUnlocked) {
+        wmOverlay.classList.add('hidden-wm');
+        wmBadge.classList.add('hidden-wm');
+      } else {
+        const wmText = `PREVIEW FOR ${company.toUpperCase()} — UNLOCK CLEAN LINK & PDFS ($400)   •   `;
+        const wmGrid = document.getElementById('wm-grid');
+        for (let i = 0; i < 12; i++) {
+          const row = document.createElement('div');
+          row.className = 'wm-row';
+          row.textContent = wmText.repeat(5);
+          wmGrid.appendChild(row);
+        }
+        wmBadge.textContent = `PREVIEW FOR ${company.toUpperCase()} • UNLOCK CLEAN KIT ($400)`;
+      }
+
+      window.recalcEstimator();
+      window.recalcInvoice();
+    })();
+
+    function formatUSD(num) {
+      return '$' + Math.round(num).toLocaleString('en-US');
+    }
+
+    function setQuote(val) {
+      document.getElementById('gross-quote').value = val;
+      recalcEstimator();
+    }
+
+    function recalcEstimator() {
+      const grossInput = parseFloat(document.getElementById('gross-quote').value) || 0;
+      let eligiblePool = 0;
+      document.querySelectorAll('#scope-list input[type="checkbox"]:checked').forEach(cb => {
+        eligiblePool += parseFloat(cb.getAttribute('data-allowance')) || 0;
+      });
+      const grant = Math.min(2500, eligiblePool, grossInput);
+      const net = Math.max(0, grossInput - grant);
+      const pct = grossInput > 0 ? Math.round((grant / grossInput) * 100) : 0;
+
+      document.getElementById('out-gross').textContent = formatUSD(grossInput);
+      document.getElementById('out-grant').textContent = '-' + formatUSD(grant);
+      document.getElementById('out-net').textContent = formatUSD(net);
+      document.getElementById('sticky-net').textContent = formatUSD(net);
+      document.getElementById('savings-pill').textContent = `${pct}% GRANT OFFSET`;
+    }
+
+    function recalcInvoice() {
+      let subA = 0;
+      document.querySelectorAll('.inv-elig-amt').forEach(cell => {
+        const v = parseFloat(cell.textContent.replace(/[^0-9.]/g, '')) || 0;
+        subA += v;
+      });
+      let subB = 0;
+      document.querySelectorAll('.inv-non-amt').forEach(cell => {
+        const v = parseFloat(cell.textContent.replace(/[^0-9.]/g, '')) || 0;
+        subB += v;
+      });
+      const total = subA + subB;
+      const claim = Math.min(2500, subA);
+      const net = Math.max(0, total - claim);
+
+      const fmt2 = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('inv-sub-a').textContent = fmt2(subA);
+      document.getElementById('inv-sub-b').textContent = fmt2(subB);
+      document.getElementById('inv-total').textContent = fmt2(total);
+      document.getElementById('inv-claim').textContent = fmt2(claim);
+      document.getElementById('inv-net').textContent = fmt2(net);
+    }
+
+    function switchTab(tab) {
+      ['estimator', 'invoice', 'checklist'].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn text-xs sm:text-sm font-semibold py-2.5 px-2 rounded-lg transition bg-white text-[#0F1F1A] shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn text-xs sm:text-sm font-semibold py-2.5 px-2 rounded-lg transition text-stone-200 hover:bg-emerald-900/40';
+        }
+      });
+    }
+
+    function copyEstimateSummary() {
+      const company = document.getElementById('company-heading').textContent;
+      const phone = document.getElementById('header-phone-label').textContent;
+      const gross = document.getElementById('out-gross').textContent;
+      const grant = document.getElementById('out-grant').textContent;
+      const net = document.getElementById('out-net').textContent;
+      const summary = `${company} (${phone}) — MWPA Wildfire Grant Estimate:\n• Gross Quote: ${gross}\n• MWPA Zero-Match Grant Rebate: ${grant}\n• Estimated Net Out-of-Pocket: ${net}\n(Requires on-site Wildfire Risk Report via 415-275-1185 + ~2-wk MWPA pre-work approval before starting.)`;
+      navigator.clipboard.writeText(summary).then(() => {
+        const btn = document.getElementById('copy-summary-btn');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied Homeowner Summary to Clipboard!';
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>

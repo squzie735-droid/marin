@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amelie Café & Wine Bar — Holiday Pre-Order & Wine Table Express | Fairfax, CA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FBF7F0;
+      color: #241318;
+      padding-bottom: 92px;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    #demo-ribbon.hidden-wm { display: none !important; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Preview Ribbon (Removed automatically when ?mode=live&k=marin26) -->
+  <div id="demo-ribbon" class="bg-[#5B1628] text-amber-200 text-[11px] font-semibold tracking-wider uppercase text-center py-2 px-3 border-b border-amber-300/30">
+    LIVE DEMO FOR AMELIE CAFÉ &amp; WINE BAR (71 BROADWAY, FAIRFAX) • QR LAUNCH READY TODAY
+  </div>
+
+  <!-- Hero -->
+  <header class="bg-[#3B0E1B] text-[#FBF7F0] px-5 pt-7 pb-8 border-b-4 border-[#C59B5F]">
+    <div class="max-w-md mx-auto">
+      <div class="inline-block text-[10px] uppercase tracking-[0.2em] text-[#E6C896] border border-[#E6C896]/40 px-2.5 py-1 rounded-full">
+        71 Broadway Blvd • Fairfax, CA • (628) 253-5161
+      </div>
+      <h1 class="serif text-4xl font-bold leading-tight mt-3">
+        Amelie Holiday Pre-Order &amp; Wine Table Express
+      </h1>
+      <p class="text-sm text-rose-100/85 mt-2 leading-relaxed">
+        Skip the Broadway morning line. Reserve French Thanksgiving pastries, artisan quiches, curated natural/French holiday wine trios, or an evening wine table in 30 seconds.
+      </p>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-2 mt-5 bg-[#280811] p-1.5 rounded-xl">
+        <button type="button" id="btn-preorder" onclick="setFlow('preorder')" class="py-2.5 text-xs font-bold rounded-lg bg-[#FBF7F0] text-[#3B0E1B] shadow">
+          Holiday Pickup Box
+        </button>
+        <button type="button" id="btn-table" onclick="setFlow('table')" class="py-2.5 text-xs font-bold rounded-lg text-rose-100/80">
+          Evening Wine Table
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 py-6 space-y-5">
+
+    <!-- FLOW 1: HOLIDAY PRE-ORDER -->
+    <section id="flow-preorder" class="space-y-4">
+      <div class="bg-amber-50 border border-amber-300/80 rounded-xl p-3.5 text-xs text-amber-950">
+        <strong>Thanksgiving Week Cutoff:</strong> Select your pickup window for <strong>Tue Nov 24</strong> or <strong>Wed Nov 25</strong> on Broadway.
+      </div>
+
+      <div class="space-y-3">
+        <!-- Item 1 -->
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#7A1E36]">Holiday Wine Pairing</span>
+            <h3 class="serif text-xl font-bold text-stone-900">Thanksgiving French Trio (3 Bottles)</h3>
+            <p class="text-xs text-stone-600 mt-0.5">Grower Champagne, Loire Chenin Blanc &amp; silky Cru Beaujolais curated for turkey &amp; sides.</p>
+            <div class="text-sm font-bold text-[#5B1628] mt-1.5">$98</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="adjQty(0, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold text-stone-700">-</button>
+            <span id="qty-0" class="w-5 text-center font-bold text-sm">1</span>
+            <button onclick="adjQty(0, 1)" class="w-8 h-8 rounded-full bg-[#3B0E1B] text-white font-bold">+</button>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#7A1E36]">Morning Bakery Box</span>
+            <h3 class="serif text-xl font-bold text-stone-900">Fairfax Holiday Pastry Box (8 pc)</h3>
+            <p class="text-xs text-stone-600 mt-0.5">Butter croissants, pain au chocolat, almond bostock &amp; seasonal spiced kouign-amann.</p>
+            <div class="text-sm font-bold text-[#5B1628] mt-1.5">$44</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="adjQty(1, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold text-stone-700">-</button>
+            <span id="qty-1" class="w-5 text-center font-bold text-sm">1</span>
+            <button onclick="adjQty(1, 1)" class="w-8 h-8 rounded-full bg-[#3B0E1B] text-white font-bold">+</button>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#7A1E36]">Savory Centerpiece</span>
+            <h3 class="serif text-xl font-bold text-stone-900">Whole Bistro Quiche Lorraine / Leek</h3>
+            <p class="text-xs text-stone-600 mt-0.5">Serves 6–8. Baked fresh for effortless Thanksgiving morning hosting.</p>
+            <div class="text-sm font-bold text-[#5B1628] mt-1.5">$48</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="adjQty(2, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold text-stone-700">-</button>
+            <span id="qty-2" class="w-5 text-center font-bold text-sm">0</span>
+            <button onclick="adjQty(2, 1)" class="w-8 h-8 rounded-full bg-[#3B0E1B] text-white font-bold">+</button>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-[#7A1E36]">Apéritif Graze</span>
+            <h3 class="serif text-xl font-bold text-stone-900">Artisan Fromage &amp; Charcuterie Platter</h3>
+            <p class="text-xs text-stone-600 mt-0.5"> Marin &amp; French cheeses, cured meats, cornichons, spiced nuts &amp; baguette (Serves 6–8).</p>
+            <div class="text-sm font-bold text-[#5B1628] mt-1.5">$76</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="adjQty(3, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold text-stone-700">-</button>
+            <span id="qty-3" class="w-5 text-center font-bold text-sm">0</span>
+            <button onclick="adjQty(3, 1)" class="w-8 h-8 rounded-full bg-[#3B0E1B] text-white font-bold">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pickup Slot & Guest Info -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-700">Express Broadway Pickup Window</h4>
+        <select id="pickup-slot" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm bg-stone-50">
+          <option>Wed, Nov 25 • 9:00 AM – 11:00 AM (Pre-Thanksgiving)</option>
+          <option>Wed, Nov 25 • 2:00 PM – 5:00 PM (Afternoon Wine &amp; Bakery)</option>
+          <option>Tue, Nov 24 • 10:00 AM – 1:00 PM</option>
+          <option>This Weekend • Fri/Sat Wine &amp; Apéritif Pickup</option>
+        </select>
+        <input id="guest-name" type="text" placeholder="Your Name &amp; Mobile Number" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm" />
+      </div>
+    </section>
+
+    <!-- FLOW 2: EVENING WINE TABLE -->
+    <section id="flow-table" class="hidden bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+      <span class="text-[10px] uppercase tracking-wider font-bold text-[#7A1E36]">Wine Bar &amp; Holiday Gatherings</span>
+      <h2 class="serif text-2xl font-bold">Hold a Cozy Wine Table on Broadway</h2>
+      <p class="text-xs text-stone-600">Bringing out-of-town family to Fairfax this week? Request an indoor bistro table or heated patio spot with a chilled bottle waiting.</p>
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <select id="party-size" class="border border-stone-300 rounded-lg p-2.5 bg-stone-50">
+          <option>2 Guests</option>
+          <option selected>4 Guests</option>
+          <option>6 Guests (Holiday Group)</option>
+          <option>8+ Private Corner Inquiry</option>
+        </select>
+        <select id="table-night" class="border border-stone-300 rounded-lg p-2.5 bg-stone-50">
+          <option>Tonight • 6:30 PM</option>
+          <option>Friday • 7:00 PM</option>
+          <option>Saturday • 6:30 PM</option>
+          <option>Wed Nov 25 (Thanksgiving Eve)</option>
+        </select>
+      </div>
+      <a href="tel:6282535161" class="block w-full text-center bg-[#3B0E1B] text-white font-bold text-sm py-3 rounded-lg">
+        Instant Wine Bar Desk Call • (628) 253-5161
+      </a>
+    </section>
+
+    <!-- Confirmation Toast -->
+    <div id="order-modal" class="hidden bg-[#280811] text-amber-100 rounded-xl p-4 text-xs space-y-2 border border-[#C59B5F]">
+      <div class="font-bold text-sm text-white">Pre-Order Summary Ready!</div>
+      <pre id="order-summary-text" class="whitespace-pre-wrap font-sans text-rose-100/90"></pre>
+      <a href="tel:6282535161" class="inline-block mt-2 bg-[#C59B5F] text-[#280811] font-bold px-3.5 py-2 rounded-lg">Confirm w/ Amelie Desk: (628) 253-5161</a>
+    </div>
+
+  </main>
+
+  <!-- Sticky Mobile Checkout Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-[#3B0E1B] text-white px-4 py-3 border-t border-[#C59B5F]/50 shadow-2xl">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] text-[#E6C896] uppercase tracking-wider">Holiday Pre-Order Total</div>
+        <div id="cart-total" class="text-xl font-bold">$142</div>
+      </div>
+      <button type="button" onclick="submitOrder()" class="bg-[#C59B5F] hover:bg-[#b5894c] text-[#280811] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow">
+        Lock In Express Pickup
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const prices = [98, 44, 48, 76];
+    const names = [
+      'Thanksgiving French Wine Trio ($98)',
+      'Fairfax Holiday Pastry Box 8pc ($44)',
+      'Whole Bistro Quiche ($48)',
+      'Fromage & Charcuterie Platter ($76)'
+    ];
+    const qtys = [1, 1, 0, 0];
+
+    (function initMode() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('mode') === 'live' && (p.get('k') === 'marin26' || p.get('k') === 'live26')) {
+        document.getElementById('demo-ribbon').classList.add('hidden-wm');
+      }
+    })();
+
+    function adjQty(idx, delta) {
+      qtys[idx] = Math.max(0, qtys[idx] + delta);
+      document.getElementById(`qty-${idx}`).textContent = qtys[idx];
+      let sum = 0;
+      qtys.forEach((q, i) => { sum += q * prices[i]; });
+      document.getElementById('cart-total').textContent = '$' + sum;
+    }
+
+    function setFlow(flow) {
+      const pre = document.getElementById('flow-preorder');
+      const tbl = document.getElementById('flow-table');
+      const bPre = document.getElementById('btn-preorder');
+      const bTbl = document.getElementById('btn-table');
+      if (flow === 'preorder') {
+        pre.classList.remove('hidden');
+        tbl.classList.add('hidden');
+        bPre.className = 'py-2.5 text-xs font-bold rounded-lg bg-[#FBF7F0] text-[#3B0E1B] shadow';
+        bTbl.className = 'py-2.5 text-xs font-bold rounded-lg text-rose-100/80';
+      } else {
+        pre.classList.add('hidden');
+        tbl.classList.remove('hidden');
+        bTbl.className = 'py-2.5 text-xs font-bold rounded-lg bg-[#FBF7F0] text-[#3B0E1B] shadow';
+        bPre.className = 'py-2.5 text-xs font-bold rounded-lg text-rose-100/80';
+      }
+    }
+
+    function submitOrder() {
+      const items = [];
+      let total = 0;
+      qtys.forEach((q, i) => {
+        if (q > 0) {
+          items.push(`${q}x ${names[i]}`);
+          total += q * prices[i];
+        }
+      });
+      const slot = document.getElementById('pickup-slot').value;
+      const guest = document.getElementById('guest-name').value || 'Walk-In / Mobile Guest';
+      const txt = `Guest: ${guest}\nPickup: ${slot}\nItems: ${items.join(', ') || 'Select at counter'}\nEstimated Total: $${total}`;
+      document.getElementById('order-summary-text').textContent = txt;
+      document.getElementById('order-modal').classList.remove('hidden');
+      document.getElementById('order-modal').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comforts Cafe — Holiday Catering Express Menu & Order Intake | San Anselmo, CA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FCF9F2;
+      color: #1F2A20;
+      padding-bottom: 92px;
+    }
+    .serif { font-family: 'Fraunces', Georgia, serif; }
+    #demo-ribbon.hidden-wm { display: none !important; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Preview Ribbon (Hidden when ?mode=live&k=marin26) -->
+  <div id="demo-ribbon" class="bg-[#C85A32] text-white text-[11px] font-bold tracking-wider uppercase text-center py-2 px-3">
+    LIVE DEMO FOR COMFORTS CAFE (335 SAN ANSELMO AVE) • QR EXPRESS CATERING INTAKE
+  </div>
+
+  <!-- Hero -->
+  <header class="bg-[#243426] text-[#FCF9F2] px-5 pt-7 pb-7 border-b-4 border-[#C85A32]">
+    <div class="max-w-md mx-auto">
+      <div class="inline-block text-[10px] uppercase tracking-[0.18em] text-amber-200 bg-white/10 px-2.5 py-1 rounded-full">
+        335 San Anselmo Ave • San Anselmo • (415) 454-9840
+      </div>
+      <h1 class="serif text-3xl sm:text-4xl font-bold leading-tight mt-3">
+        Comforts Holiday Catering Express Intake
+      </h1>
+      <p class="text-sm text-stone-200 mt-2 leading-relaxed">
+        8 days to Thanksgiving! Build your family feast platter order on your phone in 45 seconds and free up phone lines at the San Anselmo counter.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 py-6 space-y-4">
+
+    <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 text-xs text-emerald-950 flex items-center justify-between gap-2">
+      <span><strong>Counter Line Saver:</strong> Guests scan QR at window -> submit exact headcount &amp; pickup slot cleanly.</span>
+    </div>
+
+    <!-- Express Platter Builder -->
+    <div class="space-y-3">
+      <!-- Item 1 -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-[#C85A32]">Signature Ross Valley Favorite</span>
+          <h3 class="serif text-lg font-bold text-stone-900">Famous Chinese Chicken Salad Platter</h3>
+          <p class="text-xs text-stone-600 mt-0.5">Roasted chicken, crispy rice noodles, toasted almonds, sesame-rice vinaigrette (Serves 8–10).</p>
+          <div class="text-sm font-bold text-[#243426] mt-1.5">$78</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="adjCQty(0, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold">-</button>
+          <span id="cqty-0" class="w-5 text-center font-bold text-sm">1</span>
+          <button onclick="adjCQty(0, 1)" class="w-8 h-8 rounded-full bg-[#243426] text-white font-bold">+</button>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-[#C85A32]">Holiday Centerpiece</span>
+          <h3 class="serif text-lg font-bold text-stone-900">Herb-Roasted Diestel Turkey Breast &amp; Pan Gravy</h3>
+          <p class="text-xs text-stone-600 mt-0.5">Sliced, oven-ready tray with house sage gravy &amp; cranberry-orange relish (Serves 6–8).</p>
+          <div class="text-sm font-bold text-[#243426] mt-1.5">$115</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="adjCQty(1, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold">-</button>
+          <span id="cqty-1" class="w-5 text-center font-bold text-sm">1</span>
+          <button onclick="adjCQty(1, 1)" class="w-8 h-8 rounded-full bg-[#243426] text-white font-bold">+</button>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-[#C85A32]">Classic Sides Bundle</span>
+          <h3 class="serif text-lg font-bold text-stone-900">Sourdough Stuffing + Buttermilk Mashed Potatoes</h3>
+          <p class="text-xs text-stone-600 mt-0.5">Wild mushroom-herb stuffing &amp; whipped Yukon Gold potatoes (Half-pans, Serves 8).</p>
+          <div class="text-sm font-bold text-[#243426] mt-1.5">$84</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="adjCQty(2, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold">-</button>
+          <span id="cqty-2" class="w-5 text-center font-bold text-sm">0</span>
+          <button onclick="adjCQty(2, 1)" class="w-8 h-8 rounded-full bg-[#243426] text-white font-bold">+</button>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-[#C85A32]">Comforts Bakery</span>
+          <h3 class="serif text-lg font-bold text-stone-900">Whole Bourbon Pecan or Spiced Pumpkin Pie</h3>
+          <p class="text-xs text-stone-600 mt-0.5">9-inch house-baked holiday pie with flaky all-butter crust.</p>
+          <div class="text-sm font-bold text-[#243426] mt-1.5">$38</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="adjCQty(3, -1)" class="w-8 h-8 rounded-full border border-stone-300 font-bold">-</button>
+          <span id="cqty-3" class="w-5 text-center font-bold text-sm">1</span>
+          <button onclick="adjCQty(3, 1)" class="w-8 h-8 rounded-full bg-[#243426] text-white font-bold">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intake Form -->
+    <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm space-y-3">
+      <h4 class="text-xs font-bold uppercase tracking-wider text-stone-700">Select San Anselmo Ave Pickup Window</h4>
+      <select id="c-slot" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm bg-stone-50">
+        <option>Wed, Nov 25 • 9:00 AM – 11:30 AM</option>
+        <option>Wed, Nov 25 • 11:30 AM – 2:00 PM</option>
+        <option>Wed, Nov 25 • 2:00 PM – 4:30 PM</option>
+        <option>Tue, Nov 24 • Afternoon Pickup</option>
+      </select>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="c-name" type="text" placeholder="Full Name" class="border border-stone-300 rounded-lg p-2.5 text-sm" />
+        <input id="c-phone" type="tel" placeholder="Cell Phone" class="border border-stone-300 rounded-lg p-2.5 text-sm" />
+      </div>
+      <input id="c-notes" type="text" placeholder="Pie choice / allergy notes (optional)" class="w-full border border-stone-300 rounded-lg p-2.5 text-sm" />
+    </div>
+
+    <!-- Ticket Output -->
+    <div id="c-ticket" class="hidden bg-[#243426] text-stone-100 rounded-xl p-4 text-xs space-y-2 border-2 border-[#C85A32]">
+      <div class="font-bold text-sm text-amber-200">Express Catering Ticket Generated!</div>
+      <pre id="c-ticket-body" class="whitespace-pre-wrap font-sans"></pre>
+      <a href="tel:4154549840" class="inline-block mt-2 bg-[#C85A32] text-white font-bold px-3.5 py-2 rounded-lg">Call Catering Desk to Finalize: (415) 454-9840</a>
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-[#243426] text-white px-4 py-3 border-t border-stone-600 shadow-2xl">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] text-amber-200 uppercase tracking-wider">Estimated Catering Order</div>
+        <div id="c-total" class="text-xl font-bold">$231</div>
+      </div>
+      <button type="button" onclick="generateTicket()" class="bg-[#C85A32] hover:bg-[#b04b26] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow">
+        Send Express Order Intake
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const cPrices = [78, 115, 84, 38];
+    const cNames = [
+      'Chinese Chicken Salad Platter ($78)',
+      'Herb-Roasted Turkey & Gravy ($115)',
+      'Stuffing + Mashed Potatoes Bundle ($84)',
+      'Whole Holiday Pie ($38)'
+    ];
+    const cQtys = [1, 1, 0, 1];
+
+    (function initCMode() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('mode') === 'live' && (p.get('k') === 'marin26' || p.get('k') === 'live26')) {
+        document.getElementById('demo-ribbon').classList.add('hidden-wm');
+      }
+    })();
+
+    function adjCQty(idx, delta) {
+      cQtys[idx] = Math.max(0, cQtys[idx] + delta);
+      document.getElementById(`cqty-${idx}`).textContent = cQtys[idx];
+      let sum = 0;
+      cQtys.forEach((q, i) => { sum += q * cPrices[i]; });
+      document.getElementById('c-total').textContent = '$' + sum;
+    }
+
+    function generateTicket() {
+      const list = [];
+      let sum = 0;
+      cQtys.forEach((q, i) => {
+        if (q > 0) {
+          list.push(`${q}x ${cNames[i]}`);
+          sum += q * cPrices[i];
+        }
+      });
+      const name = document.getElementById('c-name').value || 'Mobile Guest';
+      const phone = document.getElementById('c-phone').value || 'On file';
+      const slot = document.getElementById('c-slot').value;
+      const notes = document.getElementById('c-notes').value || 'None';
+      document.getElementById('c-ticket-body').textContent =
+        `Customer: ${name} (${phone})\nPickup Window: ${slot}\nItems:\n• ${list.join('\n• ')}\nNotes: ${notes}\nEst. Subtotal: $${sum}`;
+      const el = document.getElementById('c-ticket');
+      el.classList.remove('hidden');
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
