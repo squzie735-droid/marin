@@ -629,7 +629,7 @@
         wmOverlay.classList.add('hidden-wm');
         wmBadge.classList.add('hidden-wm');
       } else {
-        const wmText = `PREVIEW FOR ${company.toUpperCase()} — UNLOCK CLEAN LINK & PDFS ($400)   •   `;
+        const wmText = `DRAFT BUILT FOR ${company.toUpperCase()} — MARIN TERRITORY PREVIEW   •   `;
         const wmGrid = document.getElementById('wm-grid');
         for (let i = 0; i < 12; i++) {
           const row = document.createElement('div');
@@ -637,7 +637,7 @@
           row.textContent = wmText.repeat(5);
           wmGrid.appendChild(row);
         }
-        wmBadge.textContent = `PREVIEW FOR ${company.toUpperCase()} • UNLOCK CLEAN KIT ($400)`;
+        wmBadge.textContent = `DRAFT PREVIEW • BUILT FOR ${company.toUpperCase()}`;
       }
 
       window.recalcEstimator();

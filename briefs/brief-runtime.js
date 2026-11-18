@@ -15,7 +15,7 @@
     } else {
       const inner = wm.querySelector('.brief-wm-inner');
       const brokerName = document.body.getAttribute('data-broker') || 'BROKER PREVIEW';
-      const lineTxt = `PREVIEW FOR ${brokerName.toUpperCase()} — THURSDAY TOUR BUYER BRIEF ($400 UNLOCK)   •   `;
+      const lineTxt = `SPECIMEN DRAFT FOR ${brokerName.toUpperCase()} — THURSDAY BROKER'S TOUR PREVIEW   •   `;
       if (inner) {
         for (let i = 0; i < 13; i++) {
           const d = document.createElement('div');
@@ -24,7 +24,7 @@
           inner.appendChild(d);
         }
       }
-      if (statusEl) statusEl.textContent = 'PREVIEW WATERMARK ACTIVE • CLICK ANY YELLOW FIELD TO EDIT';
+      if (statusEl) statusEl.textContent = 'BROKER PREVIEW SPECIMEN • REPLY TO RELEASE CLEAN PRINT PDF';
     }
   }
 
